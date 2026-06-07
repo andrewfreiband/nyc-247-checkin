@@ -1,0 +1,512 @@
+/* ── Custom properties ─────────────────────────────────────────────────────── */
+:root {
+  --bg-primary:      #0F1419;
+  --bg-secondary:    #1A1F2E;
+  --bg-card:         #1E2536;
+  --bg-input:        #252D3D;
+  --text-primary:    #E8ECF1;
+  --text-secondary:  #8B95A5;
+  --text-placeholder:#4A5568;
+  --accent-primary:  #3B82F6;
+  --accent-success:  #10B981;
+  --accent-warning:  #F59E0B;
+  --accent-danger:   #EF4444;
+  --border-subtle:   #2D3748;
+  --header-bg:       #161B26;
+}
+
+/* ── Reset & base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+input  { font: inherit; color: inherit; }
+
+/* ── App shell ─────────────────────────────────────────────────────────────── */
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Offline banner ────────────────────────────────────────────────────────── */
+.offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--accent-danger);
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+}
+
+/* ── Session header ────────────────────────────────────────────────────────── */
+.session-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.session-info { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.session-change {
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 4px;
+}
+
+/* ── Screens ───────────────────────────────────────────────────────────────── */
+.screen {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Setup screen ──────────────────────────────────────────────────────────── */
+.setup-logo {
+  text-align: center;
+  padding: 16px 0 8px;
+}
+
+.app-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.app-subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.setup-message {
+  text-align: center;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-danger) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-danger) 40%, transparent);
+}
+
+/* ── Form elements ─────────────────────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.required { color: var(--accent-danger); }
+.optional  { color: var(--text-placeholder); font-weight: 400; }
+
+.form-input {
+  width: 100%;
+  min-height: 48px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-input::placeholder { color: var(--text-placeholder); }
+
+.form-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+}
+
+/* clear button on search type inputs */
+.form-input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+/* ── Option button groups (field / shift selectors) ────────────────────────── */
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shift-group {
+  flex-direction: row;
+}
+
+.option-btn {
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+  flex: 1;
+}
+
+.option-btn.selected {
+  border-color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 15%, var(--bg-card));
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.option-btn:active { opacity: 0.8; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.btn {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:not(:disabled):active { opacity: 0.8; }
+
+.btn-primary  { background: var(--accent-primary); color: #fff; }
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 400;
+  min-height: 48px;
+}
+
+/* ── Spinner ───────────────────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* Search spinner (dark variant, sits inside input) */
+.search-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-subtle);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-spinner.hidden { display: none; }
+
+/* ── Search screen ─────────────────────────────────────────────────────────── */
+.search-screen { gap: 12px; }
+
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input { padding-right: 40px; }
+
+/* ── Player result cards ───────────────────────────────────────────────────── */
+#search-results { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+
+.player-result {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.player-result:active,
+.player-result:focus-visible {
+  border-color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-card));
+  outline: none;
+}
+
+.player-result-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.player-result-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.player-result-badge {
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
+
+.player-result-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.player-result-email {
+  font-size: 14px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.waiver-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.waiver-icon.waiver-ok   { color: var(--accent-success); }
+.waiver-icon.waiver-warn { color: var(--accent-warning); }
+
+.no-results {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 15px;
+  padding: 24px 0 8px;
+}
+
+/* ── Check-in screen ───────────────────────────────────────────────────────── */
+.checkin-screen { gap: 14px; }
+
+.screen-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.player-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 18px 16px;
+}
+
+.player-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.player-detail {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ── Waiver banners ────────────────────────────────────────────────────────── */
+.waiver-banner {
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.waiver-banner.waiver-ok {
+  background: color-mix(in srgb, var(--accent-success) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-success) 35%, transparent);
+  color: var(--accent-success);
+  font-weight: 500;
+}
+
+.waiver-banner.waiver-missing {
+  background: color-mix(in srgb, var(--accent-warning) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-warning) 35%, transparent);
+  color: var(--text-primary);
+}
+
+.waiver-banner.waiver-missing strong {
+  color: var(--accent-warning);
+}
+
+.waiver-confirm-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+/* ── Checkboxes ────────────────────────────────────────────────────────────── */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--text-primary);
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.waiver-checkbox-label {
+  align-items: flex-start;
+  padding-top: 4px;
+  min-height: unset;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* ── Walk-up screen ────────────────────────────────────────────────────────── */
+.walkup-screen { gap: 16px; }
+
+.waiver-text-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  /* visible scrollbar tint on webkit */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+
+.waiver-text-container::-webkit-scrollbar { width: 4px; }
+.waiver-text-container::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+
+.waiver-text {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Inline error ──────────────────────────────────────────────────────────── */
+.inline-error {
+  font-size: 14px;
+  color: var(--accent-danger);
+  text-align: center;
+  padding: 2px 0;
+}
+
+.error-text { color: var(--accent-danger); }
+
+/* ── Success overlay ───────────────────────────────────────────────────────── */
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 24px;
+}
+
+.success-box {
+  background: var(--bg-card);
+  border: 1px solid var(--accent-success);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+}
+
+.success-check {
+  display: block;
+  font-size: 48px;
+  color: var(--accent-success);
+  margin-bottom: 12px;
+}
+
+.success-box p {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ── Utility ───────────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
